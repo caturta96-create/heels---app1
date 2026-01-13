@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Heels Dance Trainer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-pink-100 to-purple-200 min-h-screen flex items-center justify-center p-4">
+
+  <div class="bg-white max-w-md w-full rounded-2xl shadow-xl p-6 text-center">
+    
+    <h1 class="text-2xl font-bold text-purple-700 mb-2">
+      Heels Dance Trainer 👠
+    </h1>
+
+    <p class="text-gray-600 mb-6">
+      Genera un ejercicio práctico para fortalecer tu técnica en heels dance
+    </p>
+
+    <div id="exerciseBox" class="bg-purple-50 border border-purple-200 rounded-xl p-4 text-left text-gray-700 min-h-[120px] mb-6">
+      Haz click en <strong>GENERAR</strong> para comenzar ✨
+    </div>
+
+    <button 
+      onclick="generateExercise()" 
+      class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-xl transition duration-300"
+    >
+      GENERAR
+    </button>
+
+  </div>
+
+  <script>
+    const exercises = [
+      {
+        title: "Elevaciones de talón controladas",
+        content: `
+        <strong>Objetivo:</strong> Fortalecer pantorrillas y mejorar el equilibrio.<br><br>
+        <strong>Ejercicio:</strong><br>
+        Colócate de pie con los pies paralelos y separados al ancho de las caderas. 
+        Eleva lentamente los talones llevando el peso hacia la punta del pie. 
+        Mantén arriba 3 segundos y baja de forma controlada.<br><br>
+        <strong>Repeticiones:</strong> 3 series de 12 repeticiones.<br><br>
+        <strong>Tip Heels:</strong> Mantén el abdomen activo y evita colapsar los tobillos.
+        `
+      },
+      {
+        title: "Plié con transferencia de peso",
+        content: `
+        <strong>Objetivo:</strong> Estabilidad, fuerza de piernas y control corporal.<br><br>
+        <strong>Ejercicio:</strong><br>
+        Abre las piernas ligeramente en segunda posición. 
+        Realiza un plié lento transfiriendo el peso de una pierna a la otra sin perder equilibrio.<br><br>
+        <strong>Repeticiones:</strong> 2 series de 8 por lado.<br><br>
+        <strong>Tip Heels:</strong> Imagina que el suelo te empuja hacia arriba.
+        `
+      },
+      {
+        title: "Marcha consciente en heels",
+        content: `
+        <strong>Objetivo:</strong> Control del paso y alineación.<br><br>
+        <strong>Ejercicio:</strong><br>
+        Camina lentamente marcando talón → planta → punta. 
+        Exagera la conciencia del movimiento y mantén la mirada al frente.<br><br>
+        <strong>Duración:</strong> 2 minutos continuos.<br><br>
+        <strong>Tip Heels:</strong> Mantén los hombros relajados y el pecho abierto.
+        `
+      }
+    ];
+
+    function generateExercise() {
+      const randomExercise = exercises[Math.floor(Math.random() * exercises.length)];
+      document.getElementById("exerciseBox").innerHTML = `
+        <h2 class="font-bold text-purple-700 mb-2">${randomExercise.title}</h2>
+        ${randomExercise.content}
+      `;
+    }
+  </script>
+
+</body>
+</html>
